@@ -76,6 +76,9 @@ class EntityCollection extends ArrayCollection
 
     /**
      * @return null|TEntity
+     *
+     * @psalm-suppress DocblockTypeContradiction
+     * @psalm-suppress RedundantConditionGivenDocblockType
      */
     #[\Override]
     public function offsetGet(mixed $offset): ?EntityInterface
@@ -109,6 +112,9 @@ class EntityCollection extends ArrayCollection
         return parent::contains($element);
     }
 
+    /**
+     * @psalm-suppress ImplementedReturnTypeMismatch
+     */
     #[\Override]
     public function add(mixed $element): void
     {
@@ -152,6 +158,11 @@ class EntityCollection extends ArrayCollection
         $this->set($offset, $value);
     }
 
+    /**
+     * @param EntityInterface $entity
+     *
+     * @psalm-param TEntity $entity
+     */
     private function assertEntityType(mixed $entity): void
     {
         if (false === is_a($entity, $this->type())) {
