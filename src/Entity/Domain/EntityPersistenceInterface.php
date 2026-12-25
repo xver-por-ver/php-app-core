@@ -18,26 +18,35 @@ interface EntityPersistenceInterface
      * Mark entity to be persisted into datastore when flush is invoked.
      *
      * @param TEntity $entity
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function persist(EntityInterface $entity): self;
 
     /**
      * Persist entity into datastore.
+     *
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function flush(): self;
 
     /**
      * Initiate a transaction.
+     *
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function beginTransaction(): self;
 
     /**
      * Commit initiated transaction.
+     *
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function commit(): self;
 
     /**
      * Rollback.
+     *
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function rollBack(): self;
 
@@ -45,6 +54,7 @@ interface EntityPersistenceInterface
      * Mark entity to be removed from datastore when flush is invoked.
      *
      * @param TEntity $entity
+     * @return EntityPersistenceInterface<TEntity>
      */
     public function remove(EntityInterface $entity): self;
 }
