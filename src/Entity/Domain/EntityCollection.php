@@ -104,6 +104,31 @@ class EntityCollection extends ArrayCollection
         return $entity;
     }
 
+    /**
+     * @return TEntity
+     *
+     * @psalm-suppress DocblockTypeContradiction
+     * @psalm-suppress RedundantConditionGivenDocblockType
+     */
+    public function offsetGetOrThrow(mixed $offset): EntityInterface
+    {
+        if (false === is_int($offset)) {
+            throw new \InvalidArgumentException(
+                sprintf(self::INVALID_KEY_TYPE_MSG, gettype($offset))
+            );
+        }
+
+        $entity = $this->offsetGet($offset);
+
+        if (is_null($entity)) {
+            throw new \OutOfBoundsException(
+                sprintf('Entity with key <%s> not found.', (string) $offset)
+            );
+        }
+
+        return $entity;
+    }
+
     #[\Override]
     public function contains(mixed $element): bool
     {

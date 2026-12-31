@@ -88,6 +88,32 @@ class EntityCollectionTest extends TestCase
         $this->assertNull($entityObjectCollection->offsetGet(1));
     }
 
+    public function testOffsetGetOrThrowReturnsEntity(): void
+    {
+        $entity = $this->createStub(EntityInterface::class);
+        $collection = new EntityCollection([$entity]);
+
+        $this->assertSame($entity, $collection->offsetGetOrThrow(0));
+    }
+
+    public function testOffsetGetOrThrowWithMissingOffsetThrowsException(): void
+    {
+        $collection = new EntityCollection([]);
+
+        $this->expectException(\OutOfBoundsException::class);
+        $this->expectExceptionMessage('Entity with key <3> not found.');
+        $collection->offsetGetOrThrow(3);
+    }
+
+    public function testOffsetGetOrThrowWithNonIntOffsetThrowsException(): void
+    {
+        $collection = new EntityCollection([]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Key must be an integer, string given.');
+        $collection->offsetGetOrThrow('key');
+    }
+
     public function testSetWithInvalidItemThrowsException(): void
     {
         $entityObjectCollection = new EntityCollection([]);
